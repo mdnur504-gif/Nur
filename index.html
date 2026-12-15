@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="AI Art Gallery animation production workspace">
+  <title>AI Art Gallery | Automation Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AI Art Gallery home">
+      <span class="brand-mark">✦</span>
+      <span><strong>AI Art Gallery</strong><small>Automation Studio</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="status"><i></i> Phase 1 workspace</span>
+      <button class="button button-quiet" id="exportAll">Export workspace</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">CREATOR WORKSPACE</p>
+        <h1>Bring your next story to life.</h1>
+        <p class="muted">Plan episodes, organize production, and prepare every video for publishing.</p>
+      </div>
+      <button class="button button-primary" id="newEpisode">＋ New episode</button>
+    </section>
+
+    <section class="stats" aria-label="Production summary">
+      <article class="stat-card"><span>Episodes planned</span><strong id="totalCount">0</strong><small>In this workspace</small></article>
+      <article class="stat-card"><span>In production</span><strong id="activeCount">0</strong><small>Not yet completed</small></article>
+      <article class="stat-card"><span>Ready to publish</span><strong id="readyCount">0</strong><small>All tasks checked</small></article>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="panel episodes-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR CONTENT</p><h2>Episode board</h2></div>
+          <span class="count-pill" id="episodeCount">0 episodes</span>
+        </div>
+        <div id="episodeList" class="episode-list">
+          <div class="empty-state"><span>✧</span><h3>Your first episode starts here</h3><p>Create an episode brief to organize its story and production tasks.</p><button class="button button-primary" id="emptyNew">Create episode</button></div>
+        </div>
+      </div>
+
+      <aside class="panel guide-panel">
+        <p class="eyebrow">PRODUCTION PIPELINE</p>
+        <h2>From idea to upload</h2>
+        <ol class="pipeline">
+          <li><span>01</span><div><strong>Story & script</strong><small>Outline the idea, scenes, and dialogue.</small></div></li>
+          <li><span>02</span><div><strong>Characters & visuals</strong><small>Keep character design and scenes consistent.</small></div></li>
+          <li><span>03</span><div><strong>Animation & audio</strong><small>Create motion, voiceover, and music.</small></div></li>
+          <li><span>04</span><div><strong>Edit & thumbnail</strong><small>Assemble the video and prepare packaging.</small></div></li>
+          <li><span>05</span><div><strong>YouTube publishing</strong><small>Review details, then upload and schedule.</small></div></li>
+        </ol>
+        <div class="notice"><strong>Automation status</strong><p>This version organizes production. AI generation and direct YouTube upload will be connected in later phases.</p></div>
+      </aside>
+    </section>
+
+    <section class="panel brief-panel" id="briefPanel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">EPISODE WORKSHOP</p><h2 id="formHeading">Create an episode brief</h2></div>
+        <span class="count-pill">Auto-saved on this device</span>
+      </div>
+      <form id="episodeForm">
+        <input type="hidden" id="episodeId">
+        <div class="form-grid">
+          <label>Episode title<input id="title" required maxlength="100" placeholder="e.g. The Little Cloud's Big Journey"></label>
+          <label>Target audience<select id="audience"><option>Children ages 1–10</option><option>Preschool ages 1–5</option><option>Children ages 6–10</option><option>General audience</option></select></label>
+          <label>Language<select id="language"><option>Bangla</option><option>English</option><option>Bangla + English</option></select></label>
+          <label>Video format<select id="format"><option>Short animation (about 60 seconds)</option><option>YouTube Short</option><option>Long-form episode</option></select></label>
+          <label class="full">Story idea<textarea id="story" rows="3" placeholder="What happens in this episode? What will viewers learn or feel?"></textarea></label>
+          <label>Characters<textarea id="characters" rows="2" placeholder="Describe the characters and keep their appearance consistent."></textarea></label>
+          <label>Visual direction<textarea id="visual" rows="2" placeholder="3D cartoon, bright colors, cinematic lighting..."></textarea></label>
+          <label class="full">YouTube notes<textarea id="youtubeNotes" rows="2" placeholder="Possible title, description, keywords, or publishing notes."></textarea></label>
+        </div>
+        <div class="form-actions"><button type="button" class="button button-quiet" id="clearForm">Clear</button><button type="submit" class="button button-primary">Save episode brief</button></div>
+      </form>
+    </section>
+
+    <footer>AI Art Gallery Automation Studio <span>•</span> Phase 1 · Your workspace data stays in this browser until exported.</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
